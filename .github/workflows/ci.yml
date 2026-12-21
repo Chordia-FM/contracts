@@ -40,7 +40,7 @@ jobs:
       # Deliberately NOT `cache-on-failure`: `cargo fmt --all --check` runs first and compiles
       # nothing, so a formatting failure would save an empty entry -- and on a full key match
       # rust-cache skips the save, so nothing could ever replace it.
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all
@@ -112,7 +112,7 @@ jobs:
         run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
       # Generate + publish the npm package.
       - if: steps.owns.outputs.ours == 'true'
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
